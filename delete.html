@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcade Rush Account Deletion Request</title>
+  <style>
+    body{background:#121b17;color:#fff0cf;font:16px/1.6 system-ui,sans-serif;margin:0}
+    main{max-width:680px;margin:auto;padding:28px}h1,a{color:#e0bd73}
+    input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #605a40}
+    button{background:#e0bd73;color:#121b17;cursor:pointer;margin-top:12px}
+    input{display:block;width:min(90%,360px);background:#26312a;color:#fff0cf}
+  </style>
+</head>
+<body><main>
+  <h1>Request account deletion</h1>
+  <p>To request deletion of your Arcade Rush cloud account and associated data, email MUHAMMED MUHZIN at <a href="mailto:yaseenmuhzin@gmail.com">yaseenmuhzin@gmail.com</a>.</p>
+  <p>You can find your cloud ID in the game's Privacy &amp; data deletion request screen. Including it helps the developer locate your account.</p>
+  <form id="request">
+    <label for="id">Cloud ID (optional)</label>
+    <input id="id" maxlength="64" autocomplete="off">
+    <button type="submit">Open email draft</button>
+  </form>
+  <p>Send the draft from your email app to submit the request. This page does not delete data automatically.</p>
+  <p><a href="privacy.html">Privacy policy</a></p>
+  <script>
+    document.getElementById('request').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const id = document.getElementById('id').value.trim();
+      const body = 'Please delete my Arcade Rush cloud account and associated data.' + (id ? '\nCloud ID: ' + id : '');
+      location.href = 'mailto:yaseenmuhzin@gmail.com?subject=' + encodeURIComponent('Arcade Rush account deletion') + '&body=' + encodeURIComponent(body);
+    });
+  </script>
+</main></body>
+</html>
